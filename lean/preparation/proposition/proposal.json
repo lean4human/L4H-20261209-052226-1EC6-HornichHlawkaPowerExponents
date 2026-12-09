@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The exponent $\\alpha$ is real and satisfies $1<\\alpha<2$.",
+      "id": "real-exponent-interval",
+      "lean_fragment": "def hornichHlawkaPowerExponents : Set ℝ :=\n  {α | α ∈ Set.Ioo (1 : ℝ) 2 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The norm on $E$ is induced by its real or complex inner product.",
+      "id": "spaces-and-induced-norm",
+      "lean_fragment": "∀ (𝕜 : Type) [RCLike 𝕜] (E : Type u) [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vectors $x,y,z\\in E$ are arbitrary.",
+      "id": "arbitrary-triples",
+      "lean_fragment": "      (x y z : E),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lVert x\\rVert^\\alpha+\\lVert y\\rVert^\\alpha+\\lVert z\\rVert^\\alpha+\\lVert x+y+z\\rVert^\\alpha\n\\ge \\lVert x+y\\rVert^\\alpha+\\lVert y+z\\rVert^\\alpha+\\lVert z+x\\rVert^\\alpha.",
+      "id": "seven-norm-power-terms",
+      "lean_fragment": "‖x + y‖ ^ α + ‖y + z‖ ^ α + ‖z + x‖ ^ α ≤\n        ‖x‖ ^ α + ‖y‖ ^ α + ‖z‖ ^ α + ‖x + y + z‖ ^ α",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target states that the set of such exponents is empty.",
+      "id": "complete-classification",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  hornichHlawkaPowerExponents.{u} = ∅",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b1bd3a43ddc0833842bc11c89d2e8dae60b07f3e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean definition retains each of the seven powered norms and the universal real or complex inner product space and vector quantifiers. Equality with the empty set gives the full answer to Problem 5.",
+      "credit": "Dan-Ştefan Marinescu and Constantin P. Niculescu pose Problem 5 in arXiv:2407.03278v1, §6, p. 11 (3 July 2024). They prove Theorem 9 for 0 < α ≤ 1 and credit P. Ressel with earlier repeated-square-root exponents starting at 2.",
+      "motivation": "Theorem 9 proves the norm-power Hornich–Hlawka inequality for 0 < α ≤ 1, and the Fréchet identity gives equality at α = 2. The survey asks which exponents between 1 and 2 also work uniformly.",
+      "statement": "Determine all real exponents $\\alpha \\in (1,2)$ for which the following inequality holds in every real or complex inner product space $E$ and for every triple $x,y,z \\in E$.\n\n$$\n\\lVert x\\rVert^\\alpha+\\lVert y\\rVert^\\alpha+\\lVert z\\rVert^\\alpha+\\lVert x+y+z\\rVert^\\alpha\n\\ge \\lVert x+y\\rVert^\\alpha+\\lVert y+z\\rVert^\\alpha+\\lVert z+x\\rVert^\\alpha.\n$$\n\nThe Lean target states that the set of such exponents is empty.",
+      "title": "Exponents of the Hornich–Hlawka inequality in inner product spaces"
+    },
+    "zh": {
+      "contribution": "Lean 保留七项范数的实数幂，以及对实或复内积空间和空间中任意三元组的全称量词。通过断言可行指数集合为空，它给出问题 5 要求的完整分类。",
+      "credit": "Dan-Ştefan Marinescu 和 Constantin P. Niculescu 在 2024 年 7 月 3 日的 arXiv:2407.03278v1 第 6 节第 11 页提出问题 5。他们在定理 9 证明 0 < α ≤ 1 的情形，并把从 2 开始反复开平方所得的一系列指数归功于 P. Ressel。",
+      "motivation": "定理 9 证明了 0 < α ≤ 1 时的范数幂 Hornich–Hlawka 不等式，Fréchet 恒等式给出 α = 2 时的等号。原文追问 1 与 2 之间还有哪些指数能在所有内积空间中一致成立。",
+      "statement": "确定所有实指数 $\\alpha \\in (1,2)$，使得下列不等式在任意实或复内积空间 $E$ 中对任意三元组 $x,y,z \\in E$ 成立。\n\n$$\n\\lVert x\\rVert^\\alpha+\\lVert y\\rVert^\\alpha+\\lVert z\\rVert^\\alpha+\\lVert x+y+z\\rVert^\\alpha\n\\ge \\lVert x+y\\rVert^\\alpha+\\lVert y+z\\rVert^\\alpha+\\lVert z+x\\rVert^\\alpha.\n$$\n\nLean 目标断言这些指数构成的集合为空集。",
+      "title": "内积空间中 Hornich–Hlawka 不等式的幂指数分类"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-052226-1EC6-HornichHlawkaPowerExponents",
+  "review_scope": {
+    "boundary_cases": "The comparison includes zero norms and coincident vectors. α = 1 and α = 2 are deliberately outside the open interval, and the citation accounts for both.",
+    "correspondence": {
+      "conclusion": "The Lean proposition states that the admissible exponent set is empty. For every exponent in (1,2), the lifted real line and the triple (1,1,−3) suffice to exclude it.",
+      "correspondence": "The set membership predicate matches the original interval, ambient space, triple and seven terms. Its ≤ direction is obtained by putting the three pair terms first in the survey's ≥ inequality.",
+      "definitions": "The norm is induced by the inner product, the common exponent is real, and the admissible set contains precisely the exponents in the open interval satisfying the universal comparison.",
+      "hypotheses": "The exponent satisfies 1 < α < 2. The normed additive group and real or complex inner product supply the compatible norm, and the three vectors are arbitrary elements of the same carrier.",
+      "reviewer": "site-review-oidmrXxYmo78Ihez3gHDbAuvXnIkJqqmAR0OgPCxmSM",
+      "scope": "This is the full interval classification of Problem 5. The paper's §4, p. 7 assertion for 0 < p ≤ 2 fails on the real line for 1 < p < 2, where the scalar premise of Theorem 4 fails. The source location is the question and comparison on p. 11.",
+      "source_statement": "Problem 5 on p. 11 of arXiv:2407.03278v1 asks for all α ∈ (1,2) for which the norm-power comparison in Theorem 9 still holds in every inner product space."
+    },
+    "dependencies": "The frozen target imports Mathlib.Analysis.InnerProductSpace.Basic and Mathlib.Analysis.SpecialFunctions.Pow.Real. The proof imports the target and uses the pinned Mathlib real-power concavity result.",
+    "domains": "The exponent and powered norms are real. RCLike permits the real and complex scalar fields, and E is an arbitrary universe-polymorphic carrier with the norm compatible with the inner product.",
+    "nonvacuity": "The interval includes 3/2 and the real line satisfies the space assumptions. All-zero vectors give equality, and (1,1,−3) gives strict failure at every candidate exponent.",
+    "preparer": "site-publication-b1bd3a43ddc0833842bc11c89d2e8dae60b07f3e",
+    "reviewer": "site-review-oidmrXxYmo78Ihez3gHDbAuvXnIkJqqmAR0OgPCxmSM",
+    "source_sha256": "895bd73953a85858fea6b07bb7f204630e6dede88732e132b5c9399589b8787a",
+    "target_digest": "d59d57ccefb53f30bfc7eb22d9a2035735b24f1f9275ed87710ccdce8084c247"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dan-Ştefan Marinescu",
+      "Constantin P. Niculescu"
+    ],
+    "locator": "arXiv:2407.03278v1, §6, p. 11, Problem 5 and the inequality of Theorem 9.",
+    "path": "README.md",
+    "prior_credit": "Marinescu and Niculescu pose Problem 5 and establish the inequality for 0 < α ≤ 1 in Theorem 9. They identify equality at α = 2 by the Fréchet identity. Their discussion attributes the earlier repeated-square-root exponents, starting at 2, to P. Ressel, Theorem 2 of The Hornich–Hlawka Inequality and Bernstein Functions (2015).",
+    "revision": "b1bd3a43ddc0833842bc11c89d2e8dae60b07f3e",
+    "sha256": "895bd73953a85858fea6b07bb7f204630e6dede88732e132b5c9399589b8787a"
+  },
+  "source_digest": "895bd73953a85858fea6b07bb7f204630e6dede88732e132b5c9399589b8787a",
+  "sources": {
+    "README.md": {
+      "sha256": "895bd73953a85858fea6b07bb7f204630e6dede88732e132b5c9399589b8787a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.InnerProductSpace.Basic\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\n\nuniverse u\n\ndef hornichHlawkaPowerExponents : Set ℝ :=\n  {α | α ∈ Set.Ioo (1 : ℝ) 2 ∧\n    ∀ (𝕜 : Type) [RCLike 𝕜] (E : Type u) [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]\n      (x y z : E),\n      ‖x + y‖ ^ α + ‖y + z‖ ^ α + ‖z + x‖ ^ α ≤\n        ‖x‖ ^ α + ‖y‖ ^ α + ‖z‖ ^ α + ‖x + y + z‖ ^ α}\n\ndef wishpool_target_prop : Prop :=\n  hornichHlawkaPowerExponents.{u} = ∅\n",
+    "state": "preparing",
+    "target_digest": "d59d57ccefb53f30bfc7eb22d9a2035735b24f1f9275ed87710ccdce8084c247"
+  },
+  "target_id": "proposition"
+}

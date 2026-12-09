@@ -24,6 +24,30 @@
           "value": "这项分类确定通常范数与平方范数之间是否有幂指数能在所有内积空间中保持 Hornich–Hlawka 不等式。"
         }
       },
+      "review": {
+        "boundary_cases": "The comparison includes zero norms and coincident vectors. α = 1 and α = 2 are deliberately outside the open interval, and the citation accounts for both.",
+        "correspondence": {
+          "conclusion": "The Lean proposition states that the admissible exponent set is empty. For every exponent in (1,2), the lifted real line and the triple (1,1,−3) suffice to exclude it.",
+          "correspondence": "The set membership predicate matches the original interval, ambient space, triple and seven terms. Its ≤ direction is obtained by putting the three pair terms first in the survey's ≥ inequality.",
+          "definitions": "The norm is induced by the inner product, the common exponent is real, and the admissible set contains precisely the exponents in the open interval satisfying the universal comparison.",
+          "hypotheses": "The exponent satisfies 1 < α < 2. The normed additive group and real or complex inner product supply the compatible norm, and the three vectors are arbitrary elements of the same carrier.",
+          "reviewer": "site-review-oidmrXxYmo78Ihez3gHDbAuvXnIkJqqmAR0OgPCxmSM",
+          "scope": "This is the full interval classification of Problem 5. The paper's §4, p. 7 assertion for 0 < p ≤ 2 fails on the real line for 1 < p < 2, where the scalar premise of Theorem 4 fails. The source location is the question and comparison on p. 11.",
+          "source_statement": "Problem 5 on p. 11 of arXiv:2407.03278v1 asks for all α ∈ (1,2) for which the norm-power comparison in Theorem 9 still holds in every inner product space."
+        },
+        "dependencies": "The frozen target imports Mathlib.Analysis.InnerProductSpace.Basic and Mathlib.Analysis.SpecialFunctions.Pow.Real. The proof imports the target and uses the pinned Mathlib real-power concavity result.",
+        "domains": "The exponent and powered norms are real. RCLike permits the real and complex scalar fields, and E is an arbitrary universe-polymorphic carrier with the norm compatible with the inner product.",
+        "evidence": {
+          "audit_sha256": "e216310812574e633e2a19c35365e8e06e32caa666a2878a77b41653565fe54b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cdd9dd7907f70e09d2a2e442dc1e9263af8f0a4f4491607978979108cceda66d"
+        },
+        "nonvacuity": "The interval includes 3/2 and the real line satisfies the space assumptions. All-zero vectors give equality, and (1,1,−3) gives strict failure at every candidate exponent.",
+        "preparer": "site-publication-b1bd3a43ddc0833842bc11c89d2e8dae60b07f3e",
+        "reviewer": "site-review-oidmrXxYmo78Ihez3gHDbAuvXnIkJqqmAR0OgPCxmSM",
+        "source_sha256": "895bd73953a85858fea6b07bb7f204630e6dede88732e132b5c9399589b8787a",
+        "target_digest": "d59d57ccefb53f30bfc7eb22d9a2035735b24f1f9275ed87710ccdce8084c247"
+      },
       "source": {
         "authors": [
           "Dan-Ştefan Marinescu",
@@ -35,7 +59,7 @@
         "revision": "b1bd3a43ddc0833842bc11c89d2e8dae60b07f3e",
         "sha256": "895bd73953a85858fea6b07bb7f204630e6dede88732e132b5c9399589b8787a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d59d57ccefb53f30bfc7eb22d9a2035735b24f1f9275ed87710ccdce8084c247"
     }
   }
