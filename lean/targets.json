@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-052226-1EC6-HornichHlawkaPowerExponents",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine all real exponents $\\alpha \\in (1,2)$ for which the following inequality holds in every real or complex inner product space $E$ and for every triple $x,y,z \\in E$.\n\n$$\n\\lVert x\\rVert^\\alpha+\\lVert y\\rVert^\\alpha+\\lVert z\\rVert^\\alpha+\\lVert x+y+z\\rVert^\\alpha\n\\ge \\lVert x+y\\rVert^\\alpha+\\lVert y+z\\rVert^\\alpha+\\lVert z+x\\rVert^\\alpha.\n$$\n\nThe Lean target states that the set of such exponents is empty.",
+          "title": "Exponents of the Hornich–Hlawka inequality in inner product spaces",
+          "value": "The classification determines whether any exponent between the usual norm and the squared norm preserves the Hornich–Hlawka inequality uniformly over inner product spaces."
+        },
+        "zh": {
+          "statement": "确定所有实指数 $\\alpha \\in (1,2)$，使得下列不等式在任意实或复内积空间 $E$ 中对任意三元组 $x,y,z \\in E$ 成立。\n\n$$\n\\lVert x\\rVert^\\alpha+\\lVert y\\rVert^\\alpha+\\lVert z\\rVert^\\alpha+\\lVert x+y+z\\rVert^\\alpha\n\\ge \\lVert x+y\\rVert^\\alpha+\\lVert y+z\\rVert^\\alpha+\\lVert z+x\\rVert^\\alpha.\n$$\n\nLean 目标断言这些指数构成的集合为空集。",
+          "title": "内积空间中 Hornich–Hlawka 不等式的幂指数分类",
+          "value": "这项分类确定通常范数与平方范数之间是否有幂指数能在所有内积空间中保持 Hornich–Hlawka 不等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dan-Ştefan Marinescu",
+          "Constantin P. Niculescu"
+        ],
+        "locator": "arXiv:2407.03278v1, §6, p. 11, Problem 5 and the inequality of Theorem 9.",
+        "path": "README.md",
+        "prior_credit": "Marinescu and Niculescu pose Problem 5 and establish the inequality for 0 < α ≤ 1 in Theorem 9. They identify equality at α = 2 by the Fréchet identity. Their discussion attributes the earlier repeated-square-root exponents, starting at 2, to P. Ressel, Theorem 2 of The Hornich–Hlawka Inequality and Bernstein Functions (2015).",
+        "revision": "b1bd3a43ddc0833842bc11c89d2e8dae60b07f3e",
+        "sha256": "895bd73953a85858fea6b07bb7f204630e6dede88732e132b5c9399589b8787a"
+      },
+      "state": "preparing",
+      "target_digest": "d59d57ccefb53f30bfc7eb22d9a2035735b24f1f9275ed87710ccdce8084c247"
+    }
+  }
 }
