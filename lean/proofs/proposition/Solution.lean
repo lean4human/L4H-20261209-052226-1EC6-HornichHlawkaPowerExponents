@@ -1,3 +1,4 @@
+-- trureturing-ref: 837f9c718ae0607cf45876459311ba4677717d22
 import Target
 import Mathlib.Analysis.Convex.SpecificFunctions.Pow
 import Mathlib.Tactic.Linarith
@@ -16,7 +17,7 @@ private theorem midpointPower (α : ℝ) (h₁ : 1 < α) (h₂ : α < 2) :
   norm_num [smul_eq_mul, Real.one_rpow, Real.rpow_sub_one] at hmid
   linarith
 
-theorem wishpool_solution : wishpool_target_prop.{u} := by
+private theorem hornichHlawkaClassification : wishpool_target_prop.{u} := by
   change hornichHlawkaPowerExponents.{u} = ∅
   apply Set.eq_empty_iff_forall_notMem.mpr
   intro α hα
@@ -29,3 +30,6 @@ theorem wishpool_solution : wishpool_target_prop.{u} := by
     ‖(1 : ℝ)‖ ^ α + ‖(1 : ℝ)‖ ^ α + ‖(-3 : ℝ)‖ ^ α + ‖(1 : ℝ) + 1 + -3‖ ^ α at htriple
   norm_num [Real.norm_eq_abs] at htriple
   linarith [midpointPower α h₁ h₂]
+
+-- Match the universe inference of the generated challenge declaration.
+theorem wishpool_solution : wishpool_target_prop := hornichHlawkaClassification
